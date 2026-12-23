@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BusinessOS | Management Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><div class="brand-mark"><i class="fa-solid fa-chart-simple"></i></div><div><b>BusinessOS</b><small>Management Suite</small></div></div>
+    <div class="nav-label">WORKSPACE</div>
+    <nav id="navigation">
+      <button class="nav-link active" data-page="dashboard"><i class="fa-solid fa-grid-2"></i> Dashboard</button>
+      <button class="nav-link" data-page="sales"><i class="fa-solid fa-cart-shopping"></i> Sales</button>
+      <button class="nav-link" data-page="operations"><i class="fa-solid fa-gears"></i> Operations</button>
+      <button class="nav-link" data-page="marketing"><i class="fa-solid fa-bullhorn"></i> Marketing</button>
+      <button class="nav-link" data-page="finance"><i class="fa-solid fa-wallet"></i> Finance</button>
+      <button class="nav-link" data-page="manpower"><i class="fa-solid fa-users"></i> Manpower</button>
+      <button class="nav-link" data-page="efficiency"><i class="fa-solid fa-gauge-high"></i> Efficiency</button>
+      <button class="nav-link" data-page="roi"><i class="fa-solid fa-arrow-trend-up"></i> ROI & Growth</button>
+      <button class="nav-link" data-page="reports"><i class="fa-solid fa-file-lines"></i> Reports</button>
+      <button class="nav-link" data-page="settings"><i class="fa-solid fa-sliders"></i> Settings</button>
+    </nav>
+    <div class="sidebar-bottom"><div class="help-card"><i class="fa-regular fa-circle-question"></i><b>Need a hand?</b><span>Your data is saved in this browser.</span></div><div class="profile"><div class="avatar">BO</div><div><b>Business Owner</b><small>Administrator</small></div><i class="fa-solid fa-ellipsis"></i></div></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><button class="mobile-menu" id="menuBtn"><i class="fa-solid fa-bars"></i></button><div class="breadcrumb"><span>Workspace</span><i class="fa-solid fa-chevron-right"></i><b id="pageCrumb">Dashboard</b></div><div class="top-actions"><span class="today" id="todayLabel"></span><button class="icon-btn" title="Notifications" id="notifyBtn"><i class="fa-regular fa-bell"></i><em></em></button><button class="icon-btn" title="Export CSV" id="topExport"><i class="fa-solid fa-download"></i></button></div></header>
+    <div class="content">
+      <section class="page-heading"><div><div class="eyebrow">BUSINESS OVERVIEW</div><h1 id="pageTitle">Good evening, business owner <span>✦</span></h1><p id="pageSubtitle">Here’s what’s happening with your business today.</p></div><div class="heading-actions"><select id="dateFilter" aria-label="Date range"><option value="all">All time</option><option value="today">Today</option><option value="week">This week</option><option value="month" selected>This month</option><option value="quarter">This quarter</option><option value="year">This year</option></select><button class="btn btn-primary" id="addRecordBtn"><i class="fa-solid fa-plus"></i> Add record</button></div></section>
+      <div id="pageContent"></div>
+      <footer>BusinessOS <span>•</span> Your business data stays in this browser <span class="demo-tag" id="dataMode">DEMO DATA</span></footer>
+    </div>
+  </main>
+</div>
+<div class="modal-backdrop hidden" id="modalBackdrop"><div class="modal"><div class="modal-head"><div><div class="eyebrow">NEW ENTRY</div><h2 id="modalTitle">Add record</h2></div><button class="icon-btn" id="closeModal"><i class="fa-solid fa-xmark"></i></button></div><form id="recordForm"><div id="formFields" class="form-grid"></div><div class="modal-actions"><button type="button" class="btn btn-light" id="cancelModal">Cancel</button><button class="btn btn-primary" type="submit">Save record</button></div></form></div></div>
+<div class="toast" id="toast"></div>
+<script src="script.js"></script>
+</body></html>
